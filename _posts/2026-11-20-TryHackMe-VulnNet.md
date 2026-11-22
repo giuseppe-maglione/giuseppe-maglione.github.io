@@ -231,7 +231,7 @@ LICENSE.txt             [Status: 200, Size: 6938, Words: 1896, Lines: 167, Durat
 :: Progress: [37050/37050] :: Job [1/1] :: 1298 req/sec :: Duration: [0:00:59] :: Errors: 0 ::
 ```
 
-I tried to inspect `index.php` directly from `referer` parameter, but this crashed the Firefox window because of an infinite page loading loop. I inspected the code directly from `/var/www/html` (default Apache2 web directory) but found nothing interesting, so I continue with bruteforce, this time with a specific Linux LFI wordlist.
+I tried to inspect `index.php` directly from `referer` parameter, but this crashed the Firefox window because of an infinite page loading loop. I inspected the code directly from `/var/www/html` (default Apache2 web directory) but found nothing interesting, so I continued with bruteforce, this time with a specific Linux LFI wordlist.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -364,7 +364,7 @@ ________________________________________________
 :: Progress: [881/881] :: Job [1/1] :: 181 req/sec :: Duration: [0:00:04] :: Errors: 0 ::
 ```
 
-The most interesting file is surely `/etc/apache2/.htpasswd`, which was retrieved without any permission error. 
+The most interesting file was surely `/etc/apache2/.htpasswd`, which was retrieved without any permission error. 
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -382,7 +382,7 @@ developers:$apr1$ntOz2ERF$Sd6FT8YVTValWjL7bJv0P0
 </html>
 ```
 
-The file contained a username and a password hash, which I tried to crack using `hascat`.
+The file contained a username and a password hash, which I cracked using `hascat`.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -412,7 +412,7 @@ With those credentials, I finally succeeded to access the `developer` subdomain,
 
 # Exploitation
 
-The service version is leaked in the web page source code, so I tried to search for any existing exploits.
+The service version was leaked in the web page source code, so I tried to search for any existing exploits.
 
 ![image.png](/assets/images/thm-vulnnet/image%207.png)
 
@@ -428,9 +428,9 @@ ClipBucket < 4.0.0 - Release 4902 - Command Injection / File Upload / SQL Inject
 Shellcodes: No Results
 ```
 
-The exploit states that it works on ClipBucket version < 4.0, I tried to run it anyway.
+The exploit working version stated ClipBucket < 4.0, but I tried to run it anyway.
 
-I read and followed the exploit description from [ExploitDB](https://www.exploit-db.com/exploits/44250), successfully uploading a php reverse shell payload (direct command injection did not work for me).
+I have read and followed the exploit description from [ExploitDB](https://www.exploit-db.com/exploits/44250), successfully uploading a php reverse shell payload (direct command injection did not work for me).
 
 ![image.png](/assets/images/thm-vulnnet/image%208.png)
 
@@ -463,7 +463,7 @@ I read and followed the exploit description from [ExploitDB](https://www.exploit
 creating file{"success":"yes","file_name":"1795115255567922","extension":"php","file_directory":"CB_BEATS_UPLOAD_DIR"}
 ```
 
-The server responded with a message containing the random file name selected for the shell and the endpoint.
+The server responded with a message containing the random file name selected for the shell and the uploads endpoint name.
 
 ![image.png](/assets/images/thm-vulnnet/image%209.png)
 
@@ -482,7 +482,7 @@ www-data
 
 From `crontab` file, I discovered an interesting `backupsrv.sh` script executed as `root` every 2 minutes.
 
-The crontab `PATH` variable starts the search from `/usr/local/sbin`, so we cannot abuse it.
+The crontab `PATH` variable started the search from `/usr/local/sbin`, so I could not abuse it.
 
 ```
 www-data@vulnnet:/var/www/html$ cat /etc/crontab
@@ -504,7 +504,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 #
 ```
 
-`www-data` user had no writing permission on the script, so I was not able to modify it. In addition, the script backs up files from `/home/server-management/Documents`, a directory to which I had no access.
+`www-data` user had no writing permission on the script, so I was not able to modify it. In addition, the script backs up files from `/home/server-management/Documents`, a directory to which I had no access to.
 
 ```
 www-data@vulnnet:/var/www/html$ ls -la /var/opt/backupsrv.sh 
@@ -705,7 +705,7 @@ backup_files="*"
 tar czf $dest/$archive_file $backup_files
 ```
 
-In particular, we can abuse the `tar` checkpoint functionality to execute a binary. 
+In particular, we can abuse the `tar` checkpoint functionality to execute an arbitrary binary. 
 
 ![image.png](/assets/images/thm-vulnnet/image%2010.png)
 
