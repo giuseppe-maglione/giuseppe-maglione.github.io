@@ -56,11 +56,13 @@ The web application hosts a simple unwinnable game.
 
 I inspected the page source code and discovered a custom JavaScript file with a `submbitScore` function.
 
-![image.png](The%20Unwinnable%20Game%20(Easy)%20-%20TryHackMe%20(AoC%202026%20S/image%201.png)
+![image.png](/assets/images/thm-unwinnable-game/image%201.png)
 
-The function used an hardcoded secret to generate the final signature. I simply crafted the same POST request and received a winning response. For the signature, I simply used the web browser console calling the defined function with an high score value.
+The function used an hardcoded secret to generate the final signature. To generate the signature, I simply used the web browser console calling the defined function with an high score value.
 
 ![image.png](/assets/images/thm-unwinnable-game/ad015d67-a144-4642-b2bf-1065606d15cf.png)
+
+I crafted the same POST request contained in the JS file and received a winning response.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -68,9 +70,11 @@ The function used an hardcoded secret to generate the final signature. I simply 
 {"message":"That's... not supposed to happen.","ok":true,"won":true}
 ```
 
-With such a response, I realized that the server was trusting maliciously user crafted requests.
+With such a response, I realized that the server API was blindly trusting user crafted requests.
 
-To exploit that vulnerability, I simply called the function from the JS file to send the request directly from the browser console, using again an high score value.
+# Exploitation
+
+To exploit that vulnerability, I called the function from the JS file to send the request directly from the browser console, using again an high score value.
 
 ![image.png](/assets/images/thm-unwinnable-game/image%202.png)
 
@@ -80,7 +84,7 @@ The browser redirected me to the first flag page.
 
 The page also contained a file recovery functionality. I intercepted the http request and replayed it with `curl`.
 
-After playing with the parameter, I discovered an interesting error.
+After playing around with the `household` parameter, I discovered an interesting error message.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -89,7 +93,7 @@ After playing with the parameter, I discovered an interesting error.
 {"output":"Command '/opt/cypher-stream/recover.sh \"' returned non-zero exit status 2."}
 ```
 
-The web server was using a bash script to execute the search. I used a simple payload to gain command execution.
+The web server was using a bash script to execute the search. I crafted a simple payload to check for command execution.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -97,11 +101,11 @@ The web server was using a bash script to execute the search. I used a simple pa
 {"output":"[recover] searching the Cypher Stream for 'relay'...\n[recover] no bundle for 'relay' in the stream.\n[recover] check the household name and try again.\n"}
 ```
 
-# Exploitation
+The server successfully executed the command from my payload.
 
 # Initial Access
 
-After starting a local listener, I gain a first access on the target machine.
+After starting a local listener, I sent a reverse shell payload and gained a first access on the target machine.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
