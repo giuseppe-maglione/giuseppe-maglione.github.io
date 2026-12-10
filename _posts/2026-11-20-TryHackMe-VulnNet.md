@@ -504,7 +504,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 #
 ```
 
-`www-data` user had no writing permission on the script, so I was not able to modify it. In addition, the script backs up files from `/home/server-management/Documents`, a directory to which I had no access to.
+`www-data` user had no writing permission on the script, so I was not able to modify it. In addition, the script backed up files from `/home/server-management/Documents`, a directory to which I had no access to.
 
 ```
 www-data@vulnnet:/var/www/html$ ls -la /var/opt/backupsrv.sh 
@@ -693,6 +693,8 @@ server-management@vulnnet:~$ cat user.txt
 THM{REDACTED}
 server-management@vulnnet:~$ 
 ```
+
+## Root
 
 At this point, I could access the Documents folder in `server-management` home directory. The script used a `*` wildcard to select all files to backup, and then appended them to the `tar` command.
 

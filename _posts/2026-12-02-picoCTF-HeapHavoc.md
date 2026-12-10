@@ -42,7 +42,7 @@ The binary allocated 2 structs (`0xc` bytes each) containing:
 
 The allocations happened in series, so it was highly probable that they were allocated into near heap addresses.
 
-The exploitable functions were surely the two `strcpy`, that copied the two arguments passed as `argv` into the string struct value. In particular, `strcpy` is an insecure function that allows to copy a string starting into a memory address without checking length limits.
+The exploitable functions were surely the two `strcpy`, that copied the two arguments passed as `argv` into the string struct value. In particular, `strcpy` is an insecure function that allows to copy a string into a starting memory address without checking length limits.
 
 The interesting thing about the two structures was that the function pointer was later executed below in the code, after the `strcpy` section. In addition, the binary contained a `winner` function.
 
