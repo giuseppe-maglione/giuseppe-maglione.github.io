@@ -232,7 +232,7 @@ drwxr-xr-x    2 48       48             24 Nov 08  2020 backups
 226 Directory send OK.
 ```
 
-The ftp was listing the exact files used by the web server. In addition, the compromised user had 777 (Unix style) permission on the root folder, meaning I could read, write and upload files in that ftp folder.
+The ftp was listing the exact files used by the web server. In addition, the compromised user had 777 (in Unix style) permissions on the root folder, meaning I could read, write and upload files in that ftp folder.
 
 ```
 ftp> ls -la
@@ -248,7 +248,7 @@ drwxr-xr-x    2 48       48             24 Nov 08  2020 backups
 226 Directory send OK.
 ```
 
-To confirm the idea that files were also serve via Apache, I tried to upload a simple text file into the ftp and retrieve it from the web server and it worked.
+To confirm the idea that files were also served via Apache, I tried to upload a simple text file into the ftp and retrieve it from the web server and it worked.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -377,12 +377,8 @@ The finding was confirmed by the `/etc/exports` file.
 /home/james *(rw,fsid=0,sync,no_root_squash,insecure)
 ```
 
-<aside>
-💡
+💡: `no_root_squash` disables NFS's default root squashing, allowing remote root users to create files owned by root in the exported directory. In other words, if I create a file in the exported directory as `root` from my local machine, its ownership remains `root` on the NFS server, since the root privileges are not mapped to an unprivileged user.
 
-`no_root_squash` disables NFS's default root squashing, allowing remote root users to create files owned by root in the exported directory. In other words, if I create a file in the exported directory as `root` from my local machine, its ownership remains `root` on the NFS server, since the root privileges are not mapped to an unprivileged user.
-
-</aside>
 
 The only problem now was that the mount was not exposed by the server. In fact, the initial network scan did not show any `nfs` or `rpcbind` port open.
 
@@ -394,9 +390,9 @@ clnt_create: RPC: Unable to receive
 
 So, `james` home directory was exported but not available from any external machine (including mine).
 
-To resolve the problem, I used ssh port forwarding functionality to access the NFS port on the target server from my local machine.
+To resolve the problem, I used SSH port forwarding functionality to access the NFS port on the target server from my local machine.
 
-First, I generated a pair of ssh keys for user `paradox`.
+First, I generated a pair of SSH keys for user `paradox`.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -464,7 +460,7 @@ Last login: Sat Dec 12 14:46:05 2026 from 192.168.130.105
 [paradox@ip-10-113-185-133 ~]$
 ```
 
-Lastly, in another terminal window (keeping the ssh connection alive) I mounted the `james` user home folder and got the user flag.
+Lastly, in another terminal window (keeping the SSH connection alive) I mounted the `james` user home folder and got the user flag.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
