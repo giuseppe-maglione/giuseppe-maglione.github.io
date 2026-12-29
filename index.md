@@ -18,12 +18,12 @@ Welcome. I am an Offensive Security researcher. This space is dedicated to docum
 <ul>
   {% for post in site.categories.CVE limit:3 %}
     <li>
-      [CVE Disclosures] <a href="{{ post.url }}">{{ post.title }}</a> - {{ post.date | date: "%Y-%m-%d" }}
+      [CVE] <a href="{{ post.url }}">{{ post.title }}</a> - {{ post.date | date: "%Y-%m-%d" }}
     </li>
   {% endfor %}
-  {% for post in site.categories.CTF limit:2 %}
+  {% for post in site.categories.CTF limit:3 %}
     <li>
-      [CTF Writeups] <a href="{{ post.url }}">{{ post.title }}</a> - {{ post.date | date: "%Y-%m-%d" }}
+      [CTF] <a href="{{ post.url }}">{{ post.title }}</a> - {{ post.date | date: "%Y-%m-%d" }}
     </li>
   {% endfor %}
 </ul>
