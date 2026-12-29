@@ -28,6 +28,10 @@ Welcome. I am an Offensive Security researcher. This space is dedicated to docum
   {% endfor %}
 </ul>
 
+<div style="margin-top: 20px;">
+  <a href="/posts/" class="social-btn">View All Publications &rarr;</a>
+</div>
+
 ---
 
 ### Connect 👥
