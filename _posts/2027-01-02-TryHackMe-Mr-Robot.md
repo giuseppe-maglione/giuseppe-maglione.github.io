@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "TryHackMe: Mr. Robot Writeup"
-date: 2026-01-02 12:00:00 +0100
+date: 2027-01-02 12:00:00 +0100
 categories: [CTF, TryHackMe]
 tags: [enumeraion, wordpress, plugins, crack, suid]
 ---
