@@ -159,7 +159,7 @@ by Ben "epi" Risher 🤓                 ver: 2.14.0
 
 ![image.png](/assets/images/tm-mrrobot/image.png)
 
-It was a WordPress blog. On the bottom of the page there was a link to a login panel.
+It was a WordPress blog. On the bottom of the page there was a link for a login panel.
 
 ![image.png](/assets/images/tm-mrrobot/image%201.png)
 
@@ -240,7 +240,7 @@ Interesting Finding(s):
 
 I tried to use default credentials such as `admin`:`admin` and the server responded with a custom error message saying “`ERROR: Invalid username. Lost your password?`”. 
 
-Basing on that information, I started bruteforcing for usernames with the custom wordlist and found a valid one.
+Based on that information, I started bruteforcing for usernames with the custom wordlist and found a valid one.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -256,7 +256,7 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2027-01-02 07:47:
 
 ```
 
-Then, I moved to password bruteforce and finally got valid credentials.
+Then, I moved to password bruteforce.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -300,7 +300,7 @@ I saved a version of the wordlist without repetitions, significantly reducing it
 11441 wordlist
 ```
 
-I ran again the bruteforce and found a password.
+I ran again the bruteforce (using `-t 32` as parameter to speed up the `hydra` bruteforce) and found a password.
 
 ```
 ┌──(giu㉿kali)-[~/Downloads/machine]
@@ -352,7 +352,7 @@ daemon
 
 ## robot
 
-After stabilizing a shell, I started enumerating the filesystem and found a MD5 password file.
+After stabilizing the shell, I started enumerating the filesystem and found a MD5 password file.
 
 ```
 daemon@ip-10-114-187-67:/home/robot$ ls
@@ -401,7 +401,7 @@ robot@ip-10-114-187-67:/$ find / -perm -u=s -type f 2>/dev/null
 /usr/lib/dbus-1.0/dbus-daemon-launch-helper
 ```
 
-I searched on GTFObins and found a useful payload to escalate privileges to root, retrieving the last flag.
+I searched on GTFObins and found a useful payload to escalate privileges to `root`, retrieving the last flag.
 
 ```
 robot@ip-10-114-187-67:/$ nmap --interactive
